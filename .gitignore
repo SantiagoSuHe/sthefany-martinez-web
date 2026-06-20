@@ -1,0 +1,21 @@
+# build output
+dist/
+# generated types
+.astro/
+# dependencies
+node_modules/
+# logs
+npm-debug.log*
+# environment
+.env
+.env.production
+# macOS
+.DS_Store
+# local tooling artifacts (screenshots de Playwright en la raíz)
+.playwright-mcp/
+/*.jpeg
+/*.JPG
+/*.png
+
+# documentos internos (estrategia, decisiones, aprendizajes) — NO publicar
+*.md
