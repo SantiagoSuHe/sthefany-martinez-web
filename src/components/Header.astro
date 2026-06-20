@@ -1,5 +1,12 @@
 ---
 import { SITE } from '../data/site';
+
+const links = [
+  { href: '/#areas', label: 'Áreas' },
+  { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/#como-funciona', label: 'Cómo funciona' },
+  { href: '/#faq', label: 'Preguntas' },
+];
 ---
 
 <header class="sticky top-0 z-50 border-b border-line/70 bg-bg/90 backdrop-blur">
@@ -9,18 +16,47 @@ import { SITE } from '../data/site';
       <span class="text-[0.7rem] uppercase tracking-[0.18em] text-muted">Psicóloga</span>
     </a>
 
-    <nav class="hidden items-center gap-7 text-sm font-medium text-ink md:flex">
-      <a href="/#areas" class="transition-colors hover:text-primary">Áreas</a>
-      <a href="/sobre-mi" class="transition-colors hover:text-primary">Sobre mí</a>
-      <a href="/#como-funciona" class="transition-colors hover:text-primary">Cómo funciona</a>
-      <a href="/#faq" class="transition-colors hover:text-primary">Preguntas</a>
+    <!-- Navegación de escritorio -->
+    <nav class="hidden items-center gap-7 text-sm font-medium text-ink lg:flex">
+      {links.map((l) => <a href={l.href} class="transition-colors hover:text-primary">{l.label}</a>)}
     </nav>
 
     <a
       href={SITE.whatsappMsg}
-      class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-accent-hover"
+      class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-accent-hover lg:inline-block"
     >
       Agenda tu sesión
     </a>
+
+    <!-- Menú móvil (sin JS, con <details>) -->
+    <details class="relative lg:hidden">
+      <summary
+        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl text-primary transition-colors hover:bg-primary-tint [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir menú"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </summary>
+      <div class="absolute right-0 top-14 z-50 w-60 rounded-2xl border border-line bg-surface p-3 shadow-lg">
+        <nav class="flex flex-col">
+          {
+            links.map((l) => (
+              <a href={l.href} class="rounded-lg px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-primary-tint">
+                {l.label}
+              </a>
+            ))
+          }
+          <a
+            href={SITE.whatsappMsg}
+            class="mt-2 rounded-full bg-accent px-4 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-accent-hover"
+          >
+            Agenda tu sesión
+          </a>
+        </nav>
+      </div>
+    </details>
   </div>
 </header>
