@@ -143,13 +143,15 @@ const jsonLd = [
           NICHES.map((n) => (
             <a
               href={`/${n.slug}`}
-              class="group flex flex-col justify-between rounded-2xl border border-line bg-surface p-7 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+              class="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-7 pr-16 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
             >
+              <span
+                aria-hidden="true"
+                class="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-accent text-lg font-bold text-ink shadow-sm transition-transform group-hover:translate-x-1"
+                >→</span
+              >
               <p class="text-lg italic leading-snug text-ink">“{n.hook}”</p>
-              <span class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                {n.name}
-                <span class="transition-transform group-hover:translate-x-1">→</span>
-              </span>
+              <span class="mt-6 text-sm font-semibold text-primary group-hover:underline">{n.name}</span>
             </a>
           ))
         }
