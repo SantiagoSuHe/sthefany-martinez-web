@@ -59,7 +59,7 @@ export function entityGraph() {
         ],
         alumniOf: [
           { '@type': 'CollegeOrUniversity', name: 'Fundación Universitaria Konrad Lorenz' },
-          { '@type': 'CollegeOrUniversity', name: 'Universidad Sergio Arboleda' },
+          { '@type': 'CollegeOrUniversity', name: 'Universidad Santo Tomás' },
         ],
         // pendiente: completar con URLs reales (Google Business, Bing, plataformas Paso 6)
         sameAs: [
