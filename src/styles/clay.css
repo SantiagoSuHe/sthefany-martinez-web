@@ -1,0 +1,107 @@
+/*
+  Claymorphism: suave, redondeado, "de masilla" (3D blando con sombras dobles).
+  Estilo #9 del skill ui-ux-pro-max. SOLO se usa en la home (rama experiment).
+  Todo va bajo .clay-page para no afectar a otras páginas.
+*/
+
+.clay-page {
+  background-color: #efeafe;
+  color: #3a3357;
+  font-family: "Nunito", system-ui, sans-serif;
+}
+.clay-page h1,
+.clay-page h2,
+.clay-page h3,
+.clay-page h4 {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #4a3f8a;
+}
+
+/* Tarjeta de masilla: sombra externa suave + brillo interno */
+.clay-card {
+  background: #faf8ff;
+  border-radius: 28px;
+  box-shadow:
+    10px 10px 24px rgba(124, 108, 240, 0.16),
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.7),
+    inset -4px -4px 10px rgba(124, 108, 240, 0.08);
+}
+
+/* Botón principal de masilla */
+.clay-btn {
+  display: inline-block;
+  border-radius: 9999px;
+  background: #7c6cf0;
+  color: #fff;
+  font-weight: 700;
+  box-shadow:
+    6px 6px 14px rgba(124, 108, 240, 0.4),
+    -4px -4px 10px rgba(255, 255, 255, 0.7),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.35),
+    inset -3px -3px 6px rgba(76, 60, 180, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.clay-btn:hover {
+  transform: translateY(-2px);
+}
+.clay-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 4px 4px 10px rgba(76, 60, 180, 0.4);
+}
+
+/* Botón secundario claro */
+.clay-btn-soft {
+  display: inline-block;
+  border-radius: 9999px;
+  background: #faf8ff;
+  color: #5a4fc0;
+  font-weight: 700;
+  box-shadow:
+    6px 6px 14px rgba(124, 108, 240, 0.18),
+    -6px -6px 14px rgba(255, 255, 255, 0.9);
+  transition: transform 0.15s ease;
+}
+.clay-btn-soft:hover {
+  transform: translateY(-2px);
+}
+
+/* Cuadro/tile pastel (iconos y acentos) */
+.clay-tile {
+  border-radius: 22px;
+  box-shadow:
+    6px 6px 14px rgba(124, 108, 240, 0.16),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.6),
+    inset -3px -3px 6px rgba(124, 108, 240, 0.12);
+}
+.clay-peach { background: #ffd9c7; }
+.clay-mint { background: #c9f0d8; }
+.clay-sky { background: #cfe5ff; }
+.clay-lav { background: #e3d8ff; }
+.clay-lemon { background: #fceeb5; }
+.clay-rose { background: #ffd5e6; }
+
+/* Sección con fondo pastel alterno */
+.clay-section-alt {
+  background: #e7e0fb;
+}
+
+/* Píldora hundida (eyebrow, etiquetas) */
+.clay-pill {
+  border-radius: 9999px;
+  background: #efeafe;
+  box-shadow:
+    inset 3px 3px 6px rgba(124, 108, 240, 0.16),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+}
+
+/* FAQ clay */
+.clay-page details {
+  background: #faf8ff;
+  border-radius: 22px;
+  box-shadow:
+    6px 6px 16px rgba(124, 108, 240, 0.12),
+    -6px -6px 16px rgba(255, 255, 255, 0.85);
+}
