@@ -12,7 +12,7 @@ export const SITE = {
   colpsic: '187941',
   tagline: 'Terapia online en español, estés donde estés',
   description:
-    'Psicóloga online en español. Acompaño a personas dentro y fuera de Colombia en pareja, ansiedad, autoestima, dependencia emocional y más. Online en cualquier parte del mundo y presencial en Bogotá.',
+    'Psicóloga online en español. Acompaño a personas en cualquier parte del mundo en pareja, ansiedad, autoestima, dependencia emocional y más, con sesiones por videollamada.',
 } as const;
 
 // Áreas que trabaja Tefa (orden = home). El slug es la ruta de su página.
@@ -99,14 +99,14 @@ export const HOW_STEPS = [
   },
   {
     title: 'Primera sesión de valoración',
-    text: 'Nos conocemos y me cuentas qué te trae. En esta sesión entiendo tu situación y lo que te gustaría trabajar.',
+    text: 'Nos conocemos y me cuentas qué quieres trabajar. En esta sesión entiendo tu situación y tus objetivos.',
   },
   {
     title: 'Te envío tu plan de trabajo',
-    text: 'Después de la valoración preparo una propuesta a tu medida, con la ruta que seguiríamos juntas.',
+    text: 'Con base en la valoración diseño tu plan de trabajo: objetivos claros y herramientas ajustadas a tu proceso. Mi terapia no es indefinida, trabajamos para llegar a resultados concretos.',
   },
   {
     title: 'Continúas a tu ritmo, sin compromiso',
-    text: 'Si la propuesta te convence, seguimos tu proceso. Online estés donde estés, o presencial en Bogotá. Sin ataduras.',
+    text: 'Si la propuesta te convence, seguimos tu proceso a tu propio ritmo, estés donde estés.',
   },
 ] as const;

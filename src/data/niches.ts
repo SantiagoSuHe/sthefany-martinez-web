@@ -31,7 +31,7 @@ export const NICHES_CONTENT: Record<string, Niche> = {
       'Trabajamos en entender el patrón que los enreda, en escucharse sin atacarse y en acuerdos concretos para el día a día. Pueden venir en pareja o empezar tú sola.',
     faqs: [
       { q: '¿Tenemos que venir los dos?', a: 'Lo ideal es venir en pareja, pero puedes empezar sola. Mucho cambia cuando una de las dos personas modifica su forma de comunicarse.' },
-      { q: '¿Las sesiones son online?', a: 'Sí, online desde cualquier país. Si ambos están en Bogotá, también pueden ser presenciales.' },
+      { q: '¿Las sesiones son online?', a: 'Sí, online por videollamada desde cualquier país. Solo necesitan conexión a internet y un espacio privado.' },
       { q: '¿En cuánto tiempo se notan cambios?', a: 'Depende de cada pareja, pero solemos ver avances en las primeras semanas cuando hay compromiso de ambos.' },
     ],
     testimonial:
@@ -128,7 +128,7 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     faqs: [
       { q: '¿Regular emociones es reprimirlas?', a: 'No. Regular es sentir sin que la emoción te controle. No se trata de tragarte nada.' },
       { q: '¿Sirve para el enojo y la tristeza?', a: 'Sí. Las herramientas aplican para emociones intensas de cualquier tipo.' },
-      { q: '¿Cómo son las sesiones?', a: 'Online por videollamada, en un horario que se adapte a tu zona. Presencial si estás en Bogotá.' },
+      { q: '¿Cómo son las sesiones?', a: 'Online por videollamada, en un horario que se adapte a tu zona horaria, estés donde estés.' },
     ],
     testimonial:
       'Estallaba por todo y luego me sentía fatal. Hoy reconozco lo que siento antes de explotar y respondo distinto.',
