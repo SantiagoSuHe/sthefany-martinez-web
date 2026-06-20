@@ -94,15 +94,19 @@ export function entityGraph() {
 // Pasos para "cómo funciona" (reutilizado en home y páginas de problema).
 export const HOW_STEPS = [
   {
-    title: 'Agenda tu primera sesión',
-    text: 'Escríbeme por WhatsApp o pulsa el botón de agendar. Respondo personalmente.',
+    title: 'Te contactas y agendamos',
+    text: 'Escríbeme por WhatsApp o pulsa el botón de agendar. Respondo personalmente y reservamos tu primera sesión.',
   },
   {
-    title: 'Nos conocemos',
-    text: 'En la primera sesión me cuentas qué te trae y qué te gustaría trabajar. Sin compromiso de seguir si no te sientes cómoda.',
+    title: 'Primera sesión de valoración',
+    text: 'Nos conocemos y me cuentas qué te trae. En esta sesión entiendo tu situación y lo que te gustaría trabajar.',
   },
   {
-    title: 'Empezamos tu proceso',
-    text: 'A tu ritmo, online estés donde estés, o presencial si estás en Bogotá.',
+    title: 'Te envío tu plan de trabajo',
+    text: 'Después de la valoración preparo una propuesta a tu medida, con la ruta que seguiríamos juntas.',
+  },
+  {
+    title: 'Continúas a tu ritmo, sin compromiso',
+    text: 'Si la propuesta te convence, seguimos tu proceso. Online estés donde estés, o presencial en Bogotá. Sin ataduras.',
   },
 ] as const;
