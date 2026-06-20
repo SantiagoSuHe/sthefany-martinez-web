@@ -1,0 +1,26 @@
+---
+import { SITE } from '../data/site';
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-bg/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+    <a href="/" class="flex flex-col leading-tight">
+      <span class="font-serif text-lg font-semibold text-primary">Sthefany Martinez</span>
+      <span class="text-[0.7rem] uppercase tracking-[0.18em] text-muted">Psicóloga</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 text-sm font-medium text-ink md:flex">
+      <a href="/#areas" class="transition-colors hover:text-primary">Áreas</a>
+      <a href="/sobre-mi" class="transition-colors hover:text-primary">Sobre mí</a>
+      <a href="/#como-funciona" class="transition-colors hover:text-primary">Cómo funciona</a>
+      <a href="/#faq" class="transition-colors hover:text-primary">Preguntas</a>
+    </nav>
+
+    <a
+      href={SITE.whatsappMsg}
+      class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover"
+    >
+      Agenda tu sesión
+    </a>
+  </div>
+</header>

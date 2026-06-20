@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/*
+  Sistema de diseño: Trust & Authority + calidez orgánica (salud mental, YMYL).
+  Tipografía (skill ui-ux-pro-max, par "Wellness Calm"): Lora + Raleway.
+  Paleta: teal profundo (confianza/calma) + crema cálido + acento terracota (humano).
+*/
+@theme {
+  --color-bg: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-sand: #f1eadd;
+  --color-primary: #15514a;
+  --color-primary-700: #0f3b36;
+  --color-primary-tint: #e2edea;
+  --color-accent: #b0532e;
+  --color-accent-hover: #95421f;
+  --color-ink: #2a2521;
+  --color-muted: #6f665c;
+  --color-line: #e5dccd;
+
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Raleway", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background-color: var(--color-primary);
+    color: #fff;
+  }
+}

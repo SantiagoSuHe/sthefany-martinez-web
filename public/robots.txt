@@ -1,0 +1,18 @@
+# Permitir a todos los buscadores y crawlers de IA
+User-agent: *
+Allow: /
+
+# Crawlers de IA (los queremos dentro para visibilidad)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.sthefanymartinez.co/sitemap-index.xml

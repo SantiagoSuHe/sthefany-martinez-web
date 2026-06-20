@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Sobre mí', item: `${SITE.url}/sobre-mi` },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`Sobre mí | ${SITE.name}, Psicóloga`}
+  description="Conoce a Sthefany Martinez Bautista, psicóloga. Terapia online en español, dentro y fuera de Colombia, y presencial en Bogotá."
+  jsonLd={jsonLd}
+>
+  <section class="py-16 lg:py-20">
+    <div class="mx-auto grid max-w-5xl items-start gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="aspect-square overflow-hidden rounded-[2rem] border border-line bg-sand">
+        <div class="flex h-full items-center justify-center text-center text-muted">
+          <span class="px-8 text-sm">Foto de Tefa<br />(pendiente)</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
+          Psicóloga · COLPSIC {SITE.colpsic}
+        </p>
+        <h1 class="text-4xl font-semibold text-primary-700">Hola, soy Sthefany</h1>
+
+        <div class="mt-6 space-y-4 text-lg text-muted">
+          <p>
+            Soy psicóloga y acompaño a personas que están pasando por un momento difícil. Creo en
+            una terapia cercana, humana y sin juicios, donde puedas hablar con confianza y a tu
+            propio ritmo.
+          </p>
+          <p>
+            He trabajado en acompañamiento psicosocial y en atención en crisis, una experiencia que
+            me enseñó a estar presente cuando más se necesita. Hoy ofrezco terapia online en español
+            para que la distancia no sea un obstáculo, y presencial para quienes están en Bogotá.
+          </p>
+          <p>
+            Atiendo a personas dentro y fuera de Colombia. Trabajo temas de pareja, ansiedad,
+            autoestima, dependencia emocional, regulación emocional y la experiencia de vivir lejos
+            de casa.
+          </p>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-line bg-surface p-6">
+          <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">Formación y registro</p>
+          <ul class="space-y-2 text-ink">
+            <li class="flex items-center gap-3"><span class="text-accent">✓</span> Tarjeta Profesional COLPSIC {SITE.colpsic}</li>
+            <li class="flex items-center gap-3"><span class="text-accent">✓</span> Registrada en RETHUS</li>
+            <li class="flex items-center gap-3"><span class="text-accent">✓</span> Fundación Universitaria Konrad Lorenz</li>
+            <li class="flex items-center gap-3"><span class="text-accent">✓</span> Universidad Sergio Arboleda</li>
+          </ul>
+        </div>
+
+        <a
+          href={SITE.whatsappMsg}
+          class="mt-8 inline-block rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
+        >
+          Agenda tu primera sesión
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
