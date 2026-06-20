@@ -11,6 +11,8 @@ npm-debug.log*
 .env.production
 # macOS
 .DS_Store
-# local tooling artifacts
+# local tooling artifacts (screenshots de Playwright en la raíz)
 .playwright-mcp/
-*.jpeg
+/*.jpeg
+/*.JPG
+/*.png
