@@ -35,7 +35,7 @@ export const NICHES_CONTENT: Record<string, Niche> = {
       { q: '¿En cuánto tiempo se notan cambios?', a: 'Depende de cada pareja, pero solemos ver avances en las primeras semanas cuando hay compromiso de ambos.' },
     ],
     testimonial:
-      'Llegamos sin saber cómo hablarnos sin pelear. Aprendimos a escucharnos y hoy resolvemos las cosas en vez de acumularlas.',
+      'Durante las sesiones me dio muchas herramientas y ejercicios para trabajar la relación con mi pareja. Sabe escuchar y guiar durante todo el proceso.',
   },
   ansiedad: {
     slug: 'ansiedad',
