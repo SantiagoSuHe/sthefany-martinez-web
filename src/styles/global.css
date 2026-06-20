@@ -6,17 +6,18 @@
   Paleta: teal profundo (confianza/calma) + crema cálido + acento terracota (humano).
 */
 @theme {
-  --color-bg: #fbf8f3;
+  /* Paleta Opción A: Turquesa vivo + coral (fresca, cálida, profesional) */
+  --color-bg: #fff7f0;
   --color-surface: #ffffff;
-  --color-sand: #f1eadd;
-  --color-primary: #15514a;
-  --color-primary-700: #0f3b36;
-  --color-primary-tint: #e2edea;
-  --color-accent: #b0532e;
-  --color-accent-hover: #95421f;
-  --color-ink: #2a2521;
-  --color-muted: #6f665c;
-  --color-line: #e5dccd;
+  --color-sand: #e7f4f0;
+  --color-primary: #0e9488;
+  --color-primary-700: #0b6f66;
+  --color-primary-tint: #cdeee8;
+  --color-accent: #f2563f;
+  --color-accent-hover: #d8442e;
+  --color-ink: #1d2b2a;
+  --color-muted: #5f6e6c;
+  --color-line: #e8ddd2;
 
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
   --font-sans: "Raleway", system-ui, -apple-system, sans-serif;
