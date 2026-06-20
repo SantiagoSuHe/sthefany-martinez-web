@@ -39,6 +39,7 @@
 - **No promocionar la modalidad presencial/Bogotá** en la web (existe, pero no se publicita).
 - **Credenciales (COLPSIC/RETHUS) en un solo lugar visible** ("Sobre mí") + el JSON-LD; no repetirlas en hero/footer/listas (suena legalista y resta espacio a info más persuasiva).
 - **No inventar cifras** (reseñas, % de satisfacción, ratings). En salud (YMYL) es riesgoso y poco ético: solo datos reales y defendibles.
+- **Género neutro al dirigirse a la persona.** Evitar formas en femenino o masculino ("empezar tú sola", "no estás solo"). Reformular con sustantivos o frases sin adjetivo de género ("empezar por tu cuenta", "en soledad", "tenga gente alrededor"). Aplica a textos que hablan al paciente; los testimonios reales conservan la voz de quien los dio.
 
 ### Perfil profesional de Tefa (datos reales para copy y credenciales)
 > Confirmado con el usuario (jun 2026). Fuente para web, perfiles y decisiones futuras.

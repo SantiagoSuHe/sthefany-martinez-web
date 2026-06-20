@@ -91,6 +91,7 @@ Para un sitio de **contenido/marketing con foco en SEO y bajo costo**:
   - No limitar el alcance sin querer (ej. mencionar una ciudad/país cuando el servicio es global).
   - Mostrar credenciales/datos sensibles en **un solo lugar visible** + JSON-LD; no repetirlos en todos lados (suena legalista).
   - Diferenciadores explícitos cuando existan (ej. "proceso con inicio y fin, orientado a resultados").
+  - **Género neutro al dirigirse al lector** (en español): evitar adjetivos/participios que marquen género ("tú sola", "estás listo"). Reformular con sustantivos o sin adjetivo ("por tu cuenta", "en soledad", "tener gente alrededor"). Los testimonios reales conservan la voz de quien habla.
 
 ---
 

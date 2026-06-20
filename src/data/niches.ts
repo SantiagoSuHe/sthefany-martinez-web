@@ -28,9 +28,9 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     normalize:
       'Que una relación pase por baches no significa que esté rota. Comunicarse bien es una habilidad, y como toda habilidad se puede aprender.',
     approach:
-      'Trabajamos en entender el patrón que los enreda, en escucharse sin atacarse y en acuerdos concretos para el día a día. Pueden venir en pareja o empezar tú sola.',
+      'Trabajamos en entender el patrón que los enreda, en escucharse sin atacarse y en acuerdos concretos para el día a día. Pueden venir en pareja o puedes empezar por tu cuenta.',
     faqs: [
-      { q: '¿Tenemos que venir los dos?', a: 'Lo ideal es venir en pareja, pero puedes empezar sola. Mucho cambia cuando una de las dos personas modifica su forma de comunicarse.' },
+      { q: '¿Tenemos que venir los dos?', a: 'Lo ideal es venir en pareja, pero puedes empezar por tu cuenta. Mucho cambia cuando una de las dos personas modifica su forma de comunicarse.' },
       { q: '¿Las sesiones son online?', a: 'Sí, online por videollamada desde cualquier país. Solo necesitan conexión a internet y un espacio privado.' },
       { q: '¿En cuánto tiempo se notan cambios?', a: 'Depende de cada pareja, pero solemos ver avances en las primeras semanas cuando hay compromiso de ambos.' },
     ],
@@ -50,7 +50,7 @@ export const NICHES_CONTENT: Record<string, Niche> = {
       'A veces siento que me falta el aire o que pierdo el control',
     ],
     normalize:
-      'La ansiedad es una respuesta natural que se queda encendida más de la cuenta. No estás exagerando y no estás sola en esto.',
+      'La ansiedad es una respuesta natural que se queda encendida más de la cuenta. No estás exagerando y no tienes que atravesarlo en soledad.',
     approach:
       'Aprendemos a reconocer lo que la dispara, a calmar el cuerpo cuando aparece y a cambiar los pensamientos que la alimentan, paso a paso.',
     faqs: [
@@ -140,7 +140,7 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     heroSub:
       'Adaptarse a otro país cansa, y hacerlo en otro idioma cansa más. Habla con alguien que entiende tu experiencia, en tu propia lengua.',
     symptoms: [
-      'Me siento sola aunque esté rodeada de gente',
+      'Me siento en soledad aunque tenga gente alrededor',
       'Siento culpa por estar lejos de mi familia',
       'Extraño mi país y no logro adaptarme',
       'Tengo ansiedad por adaptarme a vivir en otro país',
@@ -155,6 +155,6 @@ export const NICHES_CONTENT: Record<string, Niche> = {
       { q: '¿Necesito algún seguro o estatus migratorio?', a: 'No. No necesitas seguro médico ni ningún trámite migratorio para tomar sesiones.' },
     ],
     testimonial:
-      'Llevaba meses sintiéndome sola en otro país. Poder hablar en mi idioma, con alguien que entendía lo que vivía, cambió todo.',
+      'Llevaba meses con una sensación de soledad enorme en otro país. Poder hablar en mi idioma, con alguien que entendía lo que vivía, lo cambió todo.',
   },
 };

@@ -22,7 +22,7 @@ export const NICHES = [
   { slug: 'autoestima', name: 'Autoestima e inseguridad', hook: 'Siento que no soy suficiente y me comparo todo el tiempo.' },
   { slug: 'dependencia-emocional', name: 'Dependencia emocional y límites', hook: 'Me cuesta poner límites y siempre termino diciendo que sí.' },
   { slug: 'regulacion-emocional', name: 'Regulación emocional', hook: 'Exploto con lo que siento y después me arrepiento.' },
-  { slug: 'terapia-para-migrantes', name: 'Vivir en el extranjero', hook: 'Me siento sola lejos de casa y me cuesta adaptarme.' },
+  { slug: 'terapia-para-migrantes', name: 'Vivir en el extranjero', hook: 'Me siento en soledad lejos de casa y me cuesta adaptarme.' },
 ] as const;
 
 // Grafo de entidad para JSON-LD. Es lo que las IAs cruzan para verificar a Tefa.
