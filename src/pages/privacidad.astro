@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+
+const pageUrl = `${SITE.url}/privacidad/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#page`,
+        url: pageUrl,
+        name: `Aviso de privacidad | ${SITE.name}`,
+        inLanguage: 'es',
+        isPartOf: { '@id': `${SITE.url}/#website` },
+        datePublished: SITE.updated,
+        dateModified: SITE.updated,
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Aviso de privacidad', item: pageUrl },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`Aviso de privacidad | ${SITE.name}, Psicóloga`}
+  description="Qué datos recoge este sitio, para qué se usan y cómo puedes ejercer tus derechos."
+  jsonLd={jsonLd}
+>
+  <section class="py-16 lg:py-20">
+    <div class="mx-auto max-w-3xl px-5">
+      <nav class="mb-6 text-sm text-muted">
+        <a href="/" class="hover:text-primary">Inicio</a> <span class="px-1">/</span>
+        <span>Aviso de privacidad</span>
+      </nav>
+
+      <h1 class="text-3xl font-semibold text-primary-700 sm:text-4xl">Aviso de privacidad</h1>
+      <p class="mt-4 text-muted">
+        Última actualización: <time datetime={SITE.updated}>agosto de 2026</time>.
+      </p>
+
+      <div class="mt-10 space-y-10 text-lg text-muted">
+        <div>
+          <h2 class="text-2xl font-semibold text-primary-700">Quién responde por tus datos</h2>
+          <p class="mt-4">
+            {SITE.name}, psicóloga con Tarjeta Profesional COLPSIC {SITE.colpsic}, es la responsable
+            del tratamiento de los datos que se recogen en este sitio. Puedes escribirle a
+            <a href={`mailto:${SITE.email}`} class="text-primary underline underline-offset-4 hover:text-primary-700">{SITE.email}</a>
+            para cualquier tema relacionado con esta página.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold text-primary-700">Este sitio no te pide datos</h2>
+          <p class="mt-4">
+            No hay formularios, ni registro, ni campos para escribir. No se te pide nombre, correo
+            ni teléfono en ninguna parte. Si quieres contactar a Sthefany, lo haces por WhatsApp o
+            por correo, es decir, fuera de este sitio y por tu propia iniciativa.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold text-primary-700">Qué se registra cuando navegas</h2>
+          <p class="mt-4">
+            El sitio usa Microsoft Clarity, una herramienta gratuita de analítica que ayuda a
+            entender qué partes de la página se leen y cuáles se ignoran, para poder mejorarlas.
+            Registra de forma anónima y agregada:
+          </p>
+          <ul class="mt-4 space-y-2">
+            <li class="flex items-start gap-3"><span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span> Las páginas que visitas y cuánto tiempo pasas en cada una.</li>
+            <li class="flex items-start gap-3"><span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span> Dónde haces clic y hasta dónde bajas en la página.</li>
+            <li class="flex items-start gap-3"><span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span> Tu dirección IP, que da una ubicación aproximada por ciudad o país.</li>
+            <li class="flex items-start gap-3"><span class="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span> El tipo de dispositivo, el navegador y el tamaño de pantalla.</li>
+          </ul>
+          <p class="mt-4">
+            Clarity guarda esta información en servidores de Microsoft y utiliza cookies propias.
+            También comparte un identificador de cookie con Bing, que es parte de Microsoft. No se
+            recoge tu nombre ni ningún dato que te identifique directamente, y como el sitio no
+            tiene campos de texto, no hay nada escrito por ti que se pueda grabar.
+          </p>
+          <p class="mt-4">
+            Puedes bloquear estas cookies desde la configuración de tu navegador o navegar en modo
+            incógnito. El sitio funciona igual sin ellas.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold text-primary-700">Si escribes por WhatsApp o correo</h2>
+          <p class="mt-4">
+            Los botones de este sitio abren WhatsApp con un mensaje ya redactado, pero eres tú
+            quien decide enviarlo. Esa conversación ocurre en WhatsApp y se rige por las políticas
+            de esa plataforma. Lo que le cuentes a Sthefany por ese medio lo usa únicamente para
+            responderte y coordinar una sesión, y no se comparte con nadie.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold text-primary-700">Lo que hablas en terapia es otra cosa</h2>
+          <p class="mt-4">
+            Todo lo que ocurre dentro de un proceso terapéutico está protegido por el secreto
+            profesional, según la Ley 1090 de 2006 que regula el ejercicio de la psicología en
+            Colombia. Es una protección mucho más estricta que la de este sitio web, y no tiene
+            nada que ver con la analítica descrita arriba.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold text-primary-700">Tus derechos</h2>
+          <p class="mt-4">
+            La Ley 1581 de 2012 te da derecho a conocer, actualizar, rectificar y suprimir tus
+            datos personales, y a revocar la autorización para tratarlos. Para ejercer cualquiera
+            de esos derechos, escribe a
+            <a href={`mailto:${SITE.email}`} class="text-primary underline underline-offset-4 hover:text-primary-700">{SITE.email}</a>
+            y recibirás respuesta.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-semibold text-primary-700">Cambios en este aviso</h2>
+          <p class="mt-4">
+            Si cambia la forma en que se recogen o usan los datos, este aviso se actualiza y la
+            fecha del encabezado lo refleja.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -8,8 +8,13 @@ export interface Niche {
   symptoms: string[]; // espejo
   normalize: string;
   approach: string;
+  modalityFit: string; // por qué la TCC encaja con ESTE problema
+  /** Entidad de Wikidata del problema. Ancla la página a un concepto que las IAs ya entienden. */
+  about?: { wikidata: string; type: 'MedicalCondition' | 'MedicalTherapy' | 'Thing'; name: string };
   faqs: { q: string; a: string }[];
   testimonial: string; // ejemplo hasta tener reseñas reales (Paso 12)
+  /** Reseña real y verificable. Se cita de forma anónima, atribuida a la plataforma. */
+  verifiedReview?: { text: string; source: string; url: string };
 }
 
 export const NICHES_CONTENT: Record<string, Niche> = {
@@ -28,7 +33,10 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     normalize:
       'Que una relación pase por baches no significa que esté rota. Comunicarse bien es una habilidad, y como toda habilidad se puede aprender.',
     approach:
-      'Trabajamos en entender el patrón que los enreda, en escucharse sin atacarse y en acuerdos concretos para el día a día. Pueden venir en pareja o puedes empezar por tu cuenta.',
+      'Trabajamos con terapia cognitivo-conductual para entender el patrón que los enreda, escucharse sin atacarse y llegar a acuerdos concretos para el día a día. Pueden venir en pareja o puedes empezar por tu cuenta.',
+    modalityFit:
+      'En pareja el patrón es casi siempre el mismo: una frase dispara una interpretación, la interpretación dispara una reacción y la reacción confirma la interpretación del otro. La terapia cognitivo-conductual sirve justo para eso, porque hace visible ese circuito y lo interrumpe con acuerdos que se practican entre sesiones.',
+    about: { wikidata: 'https://www.wikidata.org/wiki/Q1423426', type: 'MedicalTherapy', name: 'Terapia de pareja' },
     faqs: [
       { q: '¿Tenemos que venir los dos?', a: 'Lo ideal es venir en pareja, pero puedes empezar por tu cuenta. Mucho cambia cuando una de las dos personas modifica su forma de comunicarse.' },
       { q: '¿Las sesiones son online?', a: 'Sí, online por videollamada desde cualquier país. Solo necesitan conexión a internet y un espacio privado.' },
@@ -52,14 +60,24 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     normalize:
       'La ansiedad es una respuesta natural que se queda encendida más de la cuenta. No estás exagerando y no tienes que atravesarlo en soledad.',
     approach:
-      'Aprendemos a reconocer lo que la dispara, a calmar el cuerpo cuando aparece y a cambiar los pensamientos que la alimentan, paso a paso.',
+      'Con terapia cognitivo-conductual aprendemos a reconocer lo que la dispara, a calmar el cuerpo cuando aparece y a cambiar los pensamientos que la alimentan, paso a paso.',
+    modalityFit:
+      'La ansiedad es el terreno donde más se ha estudiado la terapia cognitivo-conductual, y por una razón: la preocupación se sostiene sobre pensamientos que damos por ciertos sin revisarlos. Aquí los revisamos y practicamos herramientas para el cuerpo, que es donde la ansiedad se siente primero.',
+    about: { wikidata: 'https://www.wikidata.org/wiki/Q154430', type: 'MedicalCondition', name: 'Ansiedad' },
     faqs: [
-      { q: '¿La terapia online sirve para la ansiedad?', a: 'Sí. La evidencia muestra que la terapia online funciona igual de bien que la presencial para la ansiedad.' },
+      { q: '¿La terapia online sirve para la ansiedad?', a: 'Sí. Un metaanálisis publicado en Cognitive Behaviour Therapy en 2018 (Carlbring y colegas) revisó estudios de terapia cognitivo-conductual a distancia y concluyó que sus resultados son equivalentes a los de la terapia presencial.' },
       { q: '¿Voy a necesitar medicación?', a: 'La terapia no receta medicación. Si en algún momento se valora necesaria, te orientaría para consultarlo con un psiquiatra.' },
       { q: '¿Cuánto dura el proceso?', a: 'Varía según cada persona. Muchas notan alivio en las primeras semanas al aprender herramientas para el día a día.' },
     ],
     testimonial:
       'Vivía con el pecho apretado todo el día. Aprendí a calmar el cuerpo y a no creerme cada pensamiento. Hoy duermo de nuevo.',
+    // Reseña real (5 estrellas, jun 2026). Se cita de forma anónima y atribuida
+    // a la plataforma, que es más creíble que una cita en primera persona sin fuente.
+    verifiedReview: {
+      text: 'Llegué sin poder dormir de tanta preocupación. Con las herramientas que me dio fui recuperando la calma y hoy me siento mucho mejor.',
+      source: 'Opinión verificada en Doctoralia',
+      url: 'https://www.doctoralia.co/perfil/sthefany-martinez-bautista',
+    },
   },
   autoestima: {
     slug: 'autoestima',
@@ -76,9 +94,12 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     normalize:
       'La autoestima no es algo con lo que se nace fijo. Se construye, y también se puede reparar.',
     approach:
-      'Revisamos de dónde viene esa voz crítica y entrenamos una forma más justa y amable de hablarte, sin caer en frases vacías.',
+      'Con terapia cognitivo-conductual revisamos de dónde viene esa voz crítica y entrenamos una forma más justa y amable de hablarte, sin caer en frases vacías.',
+    modalityFit:
+      'La voz que te dice que no eres suficiente no es un rasgo de tu carácter, es un hábito de pensamiento aprendido. La terapia cognitivo-conductual trabaja exactamente ahí: identificar esa voz, ponerla a prueba contra los hechos y reemplazarla por uno más justo, con ejercicios concretos y no con frases motivacionales.',
+    about: { wikidata: 'https://www.wikidata.org/wiki/Q10981881', type: 'MedicalCondition', name: 'Autoestima' },
     faqs: [
-      { q: '¿Se puede mejorar la autoestima de adulta?', a: 'Sí. A cualquier edad se puede cambiar la forma en que te hablas y te tratas.' },
+      { q: '¿Se puede mejorar la autoestima en la edad adulta?', a: 'Sí. A cualquier edad se puede cambiar la forma en que te hablas y te tratas.' },
       { q: '¿Esto sirve para los celos?', a: 'Sí. Los celos y la comparación suelen tener raíz en la inseguridad, y eso es justo lo que trabajamos.' },
       { q: '¿Atiendes desde fuera de Colombia?', a: 'Sí, online en español desde cualquier país.' },
     ],
@@ -100,7 +121,10 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     normalize:
       'Aprender a poner límites no es egoísmo, es cuidarte. Y se puede aprender a cualquier edad.',
     approach:
-      'Trabajamos en reconocer tus necesidades, en decir lo que sientes sin culpa y en sostener límites sanos sin romper los vínculos que quieres conservar.',
+      'Con terapia cognitivo-conductual trabajamos en reconocer tus necesidades, decir lo que sientes sin culpa y sostener límites sanos sin romper los vínculos que quieres conservar.',
+    modalityFit:
+      'Decir que no cuesta porque hay una creencia debajo, casi siempre alguna versión de "si pongo un límite, me van a dejar de querer". La terapia cognitivo-conductual pone esa creencia sobre la mesa y entrena la conducta nueva en pasos pequeños, empezando por las situaciones que menos miedo dan.',
+    about: { wikidata: 'https://www.wikidata.org/wiki/Q5803085', type: 'MedicalCondition', name: 'Dependencia emocional' },
     faqs: [
       { q: '¿Poner límites no me va a alejar de la gente?', a: 'Los límites sanos cuidan los vínculos, no los rompen. Aprendemos a ponerlos sin agredir y sin culpa.' },
       { q: '¿Esto sirve si estoy en una relación difícil?', a: 'Sí. Trabajamos tu bienestar y tu claridad, decidas lo que decidas sobre la relación.' },
@@ -124,7 +148,10 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     normalize:
       'Sentir intensamente no es un defecto. Lo que sí se puede entrenar es qué hacer con eso que sientes.',
     approach:
-      'Aprendemos a identificar la emoción antes de que desborde, a calmarla en el momento y a responder en vez de reaccionar.',
+      'Combinando terapia cognitivo-conductual y aceptación y compromiso, aprendemos a identificar la emoción antes de que desborde, a calmarla en el momento y a responder en vez de reaccionar.',
+    modalityFit:
+      'Aquí uso las dos cosas a la vez. La terapia cognitivo-conductual entrena qué hacer en el momento en que la emoción sube, antes del punto de no retorno. La terapia de aceptación y compromiso aporta lo otro: dejar de pelear con lo que sientes, porque esa pelea es la que suele hacer que explote.',
+    about: { wikidata: 'https://www.wikidata.org/wiki/Q2267800', type: 'MedicalCondition', name: 'Regulación emocional' },
     faqs: [
       { q: '¿Regular emociones es reprimirlas?', a: 'No. Regular es sentir sin que la emoción te controle. No se trata de tragarte nada.' },
       { q: '¿Sirve para el enojo y la tristeza?', a: 'Sí. Las herramientas aplican para emociones intensas de cualquier tipo.' },
@@ -148,7 +175,9 @@ export const NICHES_CONTENT: Record<string, Niche> = {
     normalize:
       'Si te identificas con varios de estos, es normal. Estás atravesando un duelo migratorio real, y tiene nombre por algo.',
     approach:
-      'Te acompaño a procesar lo que dejaste, a adaptarte sin perderte y a construir bienestar donde estés, sin tener que traducir lo que sientes.',
+      'Con terapia cognitivo-conductual y aceptación y compromiso te acompaño a procesar lo que dejaste, a adaptarte sin perderte y a construir bienestar donde estés, sin tener que traducir lo que sientes.',
+    modalityFit:
+      'Migrar trae dos cosas distintas: lo que se puede cambiar y lo que no. Para lo primero, la terapia cognitivo-conductual ayuda a construir rutina, vínculos y sensación de control en el lugar nuevo. Para lo segundo, la de aceptación y compromiso enseña a sostener la nostalgia y la culpa sin que te paralicen.',
     faqs: [
       { q: '¿Puedo tomar terapia si vivo fuera de Colombia?', a: 'Sí. Atiendo online en español desde cualquier país. Solo necesitas conexión a internet y un espacio privado.' },
       { q: '¿Cómo funciona la diferencia horaria?', a: 'Buscamos un horario que se adapte a tu zona. Tengo disponibilidad en distintas franjas.' },

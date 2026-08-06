@@ -1,11 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE, NICHES, HOW_STEPS } from '../data/site';
+import { Picture } from 'astro:assets';
+import heroImg from '../assets/tefa-hero.jpg';
+import sesionImg from '../assets/tefa-sesion.jpg';
+import { SITE, NICHES, HOW_STEPS, MODALITY } from '../data/site';
 
 const faqs = [
   {
+    q: '¿Qué tipo de terapia haces?',
+    a: `${MODALITY.whatItIs} También trabajo con terapia de aceptación y compromiso (ACT), que aporta algo distinto: aprender a convivir con lo que no se puede cambiar y aun así avanzar hacia lo que te importa.`,
+  },
+  {
     q: '¿La terapia online funciona igual que la presencial?',
-    a: 'Sí. La evidencia muestra que la terapia online es tan efectiva como la presencial. Lo importante es el vínculo y el trabajo, no la pantalla.',
+    a: 'Sí. Un metaanálisis publicado en Cognitive Behaviour Therapy en 2018 (Carlbring y colegas) concluyó que la terapia cognitivo-conductual a distancia obtiene resultados equivalentes a los de la presencial. Lo importante es el vínculo y el trabajo, no la pantalla.',
   },
   {
     q: '¿La terapia es por tiempo indefinido?',
@@ -40,27 +47,57 @@ const testimonials = [
   },
 ];
 
+// Un solo @graph enlazado por @id. El HowTo se conserva solo aquí (en las
+// páginas de problema estaba duplicado) y sin totalTime, que declaraba un
+// proceso de diez minutos cuando son varias sesiones.
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: 'Cómo empezar tu terapia con Sthefany Martinez',
-    totalTime: 'PT10M',
-    step: HOW_STEPS.map((s, i) => ({
-      '@type': 'HowToStep',
-      position: i + 1,
-      name: s.title,
-      text: s.text,
-    })),
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE.url}/#page`,
+        url: `${SITE.url}/`,
+        name: `${SITE.name}, Psicóloga`,
+        description: SITE.description,
+        inLanguage: 'es',
+        isPartOf: { '@id': `${SITE.url}/#website` },
+        about: { '@id': `${SITE.url}/#tefa` },
+        author: { '@id': `${SITE.url}/#tefa` },
+        mainEntity: { '@id': `${SITE.url}/#faq` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '[data-speakable]'],
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE.url}/#faq`,
+        isPartOf: { '@id': `${SITE.url}/#page` },
+        author: { '@id': `${SITE.url}/#tefa` },
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.a,
+            author: { '@id': `${SITE.url}/#tefa` },
+          },
+        })),
+      },
+      {
+        '@type': 'HowTo',
+        '@id': `${SITE.url}/#comoempezar`,
+        name: 'Cómo empezar tu terapia con Sthefany Martinez',
+        isPartOf: { '@id': `${SITE.url}/#page` },
+        step: HOW_STEPS.map((s, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: s.title,
+          text: s.text,
+        })),
+      },
+    ],
   },
 ];
 ---
@@ -86,7 +123,7 @@ const jsonLd = [
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a
-            href={SITE.whatsappMsg}
+            href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
             class="rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-ink shadow-sm transition-colors hover:bg-accent-hover"
           >
             Agenda tu primera sesión
@@ -105,11 +142,12 @@ const jsonLd = [
 
       <div class="relative">
         <div class="aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-sand">
-          <img
-            src="/images/s1.JPG"
+          <Picture
+            src={heroImg}
             alt="Sthefany Martinez Bautista, psicóloga"
-            width="508"
-            height="969"
+            formats={['avif', 'webp']}
+            widths={[400, 640, 900]}
+            sizes="(min-width: 1024px) 480px, 90vw"
             loading="eager"
             fetchpriority="high"
             class="h-full w-full object-cover object-top"
@@ -151,7 +189,7 @@ const jsonLd = [
         {
           NICHES.map((n) => (
             <a
-              href={`/${n.slug}`}
+              href={`/${n.slug}/`}
               class="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-7 pr-16 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
             >
               <span
@@ -172,29 +210,35 @@ const jsonLd = [
   <section class="py-20">
     <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
       <div class="aspect-square overflow-hidden rounded-[2rem] border border-line bg-sand">
-        <img
-          src="/images/s2.jpeg"
+        <Picture
+          src={sesionImg}
           alt="Sthefany Martinez, psicóloga, en sesión online"
-          width="900"
-          height="1600"
+          formats={['avif', 'webp']}
+          widths={[400, 640, 900]}
+          sizes="(min-width: 1024px) 420px, 90vw"
           loading="lazy"
           class="h-full w-full object-cover object-center"
         />
       </div>
       <div>
         <h2 class="text-3xl font-semibold text-primary-700 sm:text-4xl">Hola, soy Sthefany</h2>
-        <p class="mt-5 text-lg text-muted">
-          Soy psicóloga profesional y creo en una terapia cercana y sin juicios. Parto de técnicas con respaldo científico, con objetivos claros y un proceso que tiene un inicio y un cierre definidos. He acompañado a
-          personas en momentos difíciles, desde líneas de atención en crisis hasta procesos de
-          bienestar, y hoy lo hago de forma online para que la distancia no sea un obstáculo.
+        <p class="mt-5 text-lg text-muted" data-speakable>
+          Soy psicóloga desde 2018, con más de 8 años de experiencia. En ese tiempo he acompañado a
+          más de 100 personas y he atendido más de 70 situaciones de crisis, desde líneas de
+          atención 24/7 hasta procesos de bienestar universitario. Creo en una terapia cercana y sin
+          juicios: trabajo con terapia cognitivo-conductual y con terapia de aceptación y
+          compromiso, dos enfoques con respaldo científico, con objetivos claros y un proceso que
+          tiene un inicio y un cierre definidos. Hoy lo hago de forma online para que la distancia
+          no sea un obstáculo.
         </p>
         <ul class="mt-6 space-y-2 text-ink">
+          <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Enfoque cognitivo-conductual (TCC) y aceptación y compromiso (ACT)</li>
           <li class="flex items-center gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Terapia cálida, cercana y sin juicios</li>
           <li class="flex items-center gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Experiencia en atención en crisis y acompañamiento emocional</li>
           <li class="flex items-center gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Sesiones online en cualquier parte del mundo</li>
         </ul>
         <a
-          href="/sobre-mi"
+          href="/sobre-mi/"
           class="mt-8 inline-flex items-center gap-1 font-semibold text-primary hover:text-primary-700"
         >
           Conoce más sobre mí <span>→</span>
@@ -259,7 +303,7 @@ const jsonLd = [
         cómo empezar.
       </p>
       <a
-        href={SITE.whatsappMsg}
+        href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
         class="mt-8 inline-block rounded-full bg-accent px-8 py-4 text-base font-semibold text-ink shadow-sm transition-colors hover:bg-accent-hover"
       >
         Agenda tu primera sesión
@@ -277,7 +321,7 @@ const jsonLd = [
         {
           faqs.map((f) => (
             <details class="group rounded-2xl border border-line bg-surface p-6 [&_summary::-webkit-details-marker]:hidden">
-              <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-ink">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold text-ink">
                 {f.q}
                 <span class="text-primary transition-transform group-open:rotate-45">+</span>
               </summary>

@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE, NICHES } from '../data/site';
+---
+
+<Layout
+  title={`Página no encontrada | ${SITE.name}, Psicóloga`}
+  description="La página que buscas no existe. Estas son las áreas en las que puedo acompañarte."
+>
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto max-w-3xl px-5 text-center">
+      <p class="font-serif text-6xl font-semibold text-primary/30">404</p>
+      <h1 class="mt-4 text-3xl font-semibold text-primary-700 sm:text-4xl">
+        Esta página no existe
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-lg text-muted">
+        Puede que el enlace esté roto o que la página haya cambiado de dirección. Estos son los
+        temas en los que te puedo acompañar.
+      </p>
+
+      <ul class="mx-auto mt-10 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
+        {
+          NICHES.map((n) => (
+            <li>
+              <a
+                href={`/${n.slug}/`}
+                class="block rounded-2xl border border-line bg-surface px-5 py-4 font-medium text-ink transition-colors hover:border-primary hover:text-primary"
+              >
+                {n.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a
+          href="/"
+          class="rounded-full border border-primary/30 px-7 py-3.5 font-semibold text-primary transition-colors hover:bg-primary-tint"
+        >
+          Volver al inicio
+        </a>
+        <a
+          href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
+          class="rounded-full bg-accent px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-accent-hover"
+        >
+          Escríbeme por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

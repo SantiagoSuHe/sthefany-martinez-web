@@ -3,7 +3,7 @@ import { SITE } from '../data/site';
 
 const links = [
   { href: '/#areas', label: 'Áreas' },
-  { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/sobre-mi/', label: 'Sobre mí' },
   { href: '/#como-funciona', label: 'Cómo funciona' },
   { href: '/#faq', label: 'Preguntas' },
 ];
@@ -22,13 +22,13 @@ const links = [
     </nav>
 
     <a
-      href={SITE.whatsappMsg}
+      href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
       class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-accent-hover lg:inline-block"
     >
       Agenda tu sesión
     </a>
 
-    <!-- Menú móvil (sin JS, con <details>) -->
+    <!-- Menu movil sin JS, con el elemento details -->
     <details class="relative lg:hidden">
       <summary
         class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl text-primary transition-colors hover:bg-primary-tint [&::-webkit-details-marker]:hidden"
@@ -44,13 +44,13 @@ const links = [
         <nav class="flex flex-col">
           {
             links.map((l) => (
-              <a href={l.href} class="rounded-lg px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-primary-tint">
+              <a href={l.href} class="rounded-lg px-3 py-3 text-sm font-medium text-ink transition-colors hover:bg-primary-tint">
                 {l.label}
               </a>
             ))
           }
           <a
-            href={SITE.whatsappMsg}
+            href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
             class="mt-2 rounded-full bg-accent px-4 py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-accent-hover"
           >
             Agenda tu sesión

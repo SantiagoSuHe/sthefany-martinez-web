@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE, HOW_STEPS } from '../data/site';
+import { SITE, HOW_STEPS, MODALITY } from '../data/site';
 import { NICHES_CONTENT } from '../data/niches';
 
 export function getStaticPaths() {
@@ -11,36 +11,65 @@ export function getStaticPaths() {
 }
 
 const { niche } = Astro.props;
+const pageUrl = `${SITE.url}/${niche.slug}/`;
 
+// Un solo @graph enlazado por @id: así las respuestas de las FAQ quedan
+// atribuidas a Tefa y no sueltas como texto sin autor.
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: niche.faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
-      { '@type': 'ListItem', position: 2, name: niche.name, item: `${SITE.url}/${niche.slug}` },
+    '@graph': [
+      {
+        '@type': 'MedicalWebPage',
+        '@id': `${pageUrl}#page`,
+        url: pageUrl,
+        name: niche.title,
+        description: niche.heroSub,
+        inLanguage: 'es',
+        isPartOf: { '@id': `${SITE.url}/#website` },
+        about: niche.about
+          ? { '@type': niche.about.type, name: niche.about.name, sameAs: niche.about.wikidata }
+          : { '@type': 'Thing', name: niche.name },
+        author: { '@id': `${SITE.url}/#tefa` },
+        datePublished: SITE.published,
+        dateModified: SITE.updated,
+        // OJO: `lastReviewed` y `reviewedBy` afirman que una psicóloga revisó
+        // clínicamente esta página en esa fecha. Se activan solo cuando Tefa
+        // confirme que lo hizo, no antes.
+        // reviewedBy: { '@id': `${SITE.url}/#tefa` },
+        // lastReviewed: '',
+        audience: { '@type': 'Patient' },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        mainEntity: { '@id': `${pageUrl}#faq` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '[data-speakable]'],
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        isPartOf: { '@id': `${pageUrl}#page` },
+        author: { '@id': `${SITE.url}/#tefa` },
+        mainEntity: niche.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.a,
+            author: { '@id': `${SITE.url}/#tefa` },
+          },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: niche.name, item: pageUrl },
+        ],
+      },
     ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: `Cómo empezar tu proceso para ${niche.name.toLowerCase()}`,
-    totalTime: 'PT10M',
-    step: HOW_STEPS.map((s, i) => ({
-      '@type': 'HowToStep',
-      position: i + 1,
-      name: s.title,
-      text: s.text,
-    })),
   },
 ];
 ---
@@ -56,7 +85,7 @@ const jsonLd = [
       <h1 class="text-3xl font-semibold text-primary-700 sm:text-4xl lg:text-5xl">{niche.title}</h1>
       <p class="mx-auto mt-5 max-w-2xl text-lg text-muted">{niche.heroSub}</p>
       <a
-        href={SITE.whatsappMsg}
+        href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
         class="mt-8 inline-block rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-ink shadow-sm transition-colors hover:bg-accent-hover"
       >
         Agenda tu primera sesión
@@ -82,11 +111,27 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- 4. CÓMO ACOMPAÑO -->
+  <!-- 4. CÓMO ACOMPAÑO + QUÉ ES LA TCC -->
   <section class="bg-sand/60 py-20">
     <div class="mx-auto max-w-3xl px-5">
       <h2 class="text-2xl font-semibold text-primary-700 sm:text-3xl">Cómo te acompaño</h2>
       <p class="mt-5 text-lg text-muted">{niche.approach}</p>
+      <!--
+        La atribución va junto a la respuesta, no solo en "Sobre mí": es lo que
+        permite que una IA sepa quién afirma lo que está leyendo en esta página.
+      -->
+      <p class="mt-5 text-base text-muted">
+        Soy <a href="/sobre-mi/" class="text-primary underline underline-offset-4 hover:text-primary-700">Sthefany
+        Martinez Bautista</a>, psicóloga desde 2018 con más de 8 años de experiencia y Tarjeta
+        Profesional COLPSIC {SITE.colpsic}. Las sesiones son online, de {SITE.sessionMinutes} minutos,
+        en horarios que acordamos según tu zona horaria.
+      </p>
+
+      <h2 class="mt-14 text-2xl font-semibold text-primary-700 sm:text-3xl">{MODALITY.heading}</h2>
+      <p class="mt-5 text-lg text-muted" data-speakable>{MODALITY.whatItIs}</p>
+      <p class="mt-4 text-lg text-muted">{MODALITY.whyItWorks}</p>
+      <p class="mt-4 text-lg text-muted">{MODALITY.act}</p>
+      <p class="mt-6 rounded-2xl bg-primary-tint p-6 text-primary-700">{niche.modalityFit}</p>
     </div>
   </section>
 
@@ -112,8 +157,20 @@ const jsonLd = [
   <section class="bg-primary py-16 text-white">
     <div class="mx-auto max-w-3xl px-5 text-center">
       <blockquote class="font-serif text-2xl italic leading-relaxed sm:text-3xl">
-        “{niche.testimonial}”
+        “{niche.verifiedReview ? niche.verifiedReview.text : niche.testimonial}”
       </blockquote>
+      {
+        niche.verifiedReview && (
+          <p class="mt-5 text-sm text-white/70">
+            <a
+              href={niche.verifiedReview.url} target="_blank" rel="noopener noreferrer"
+              class="underline underline-offset-4 hover:text-white"
+            >
+              {niche.verifiedReview.source}
+            </a>
+          </p>
+        )
+      }
     </div>
   </section>
 
@@ -125,7 +182,7 @@ const jsonLd = [
         {
           niche.faqs.map((f) => (
             <details class="group rounded-2xl border border-line bg-surface p-6 [&_summary::-webkit-details-marker]:hidden">
-              <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-ink">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold text-ink">
                 {f.q}
                 <span class="text-primary transition-transform group-open:rotate-45">+</span>
               </summary>
@@ -135,10 +192,17 @@ const jsonLd = [
         }
       </div>
 
+      <p class="mt-10 text-center text-sm text-muted">
+        Contenido escrito por
+        <a href="/sobre-mi/" class="text-primary underline underline-offset-4 hover:text-primary-700">Sthefany
+        Martinez Bautista</a>, psicóloga (COLPSIC {SITE.colpsic}).
+        Última actualización: <time datetime={SITE.updated}>agosto de 2026</time>.
+      </p>
+
       <div class="mt-12 rounded-3xl bg-sand p-10 text-center">
         <p class="font-serif text-2xl text-primary-700">Da el primer paso hoy</p>
         <a
-          href={SITE.whatsappMsg}
+          href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
           class="mt-6 inline-block rounded-full bg-accent px-8 py-4 text-base font-semibold text-ink transition-colors hover:bg-accent-hover"
         >
           Agenda tu primera sesión
