@@ -17,5 +17,7 @@ npm-debug.log*
 /*.JPG
 /*.png
 
-# documentos internos (estrategia, decisiones, aprendizajes) — NO publicar
-*.md
+# documentos internos (estrategia, decisiones, aprendizajes) — NO publicar.
+# Solo la raiz: un "*.md" suelto tambien ocultaria los articulos de src/content/.
+/*.md
+schema-drafts/

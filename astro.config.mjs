@@ -4,7 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://sthefanymartinez.com',
-  integrations: [sitemap()],
+  // El servidor sirve /ruta/ y responde 301 a /ruta. Fijarlo evita que cada
+  // enlace interno pague un redirect y que el sitemap contradiga al canonical.
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+  integrations: [sitemap({ lastmod: new Date() })],
   vite: {
     plugins: [tailwindcss()],
   },

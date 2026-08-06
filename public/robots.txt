@@ -1,5 +1,7 @@
 # Permitir a todos los buscadores y crawlers de IA
+# Content-Signal declara el permiso de uso de forma explicita (contentsignals.org)
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-retrieval=yes
 Allow: /
 
 # Crawlers de IA (los queremos dentro para visibilidad)

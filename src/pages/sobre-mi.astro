@@ -1,14 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../data/site';
+import { Picture } from 'astro:assets';
+import jadeImg from '../assets/tefa-jade.jpg';
+import { SITE, PROFILES, NICHES, HOW_STEPS } from '../data/site';
 
+const pageUrl = `${SITE.url}/sobre-mi/`;
+
+// ProfilePage: esta es la página de entidad de Tefa, la que el grafo señala
+// como mainEntityOfPage desde el nodo Person.
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Sobre mí', item: `${SITE.url}/sobre-mi` },
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${pageUrl}#page`,
+        url: pageUrl,
+        name: `Sobre mí | ${SITE.name}`,
+        inLanguage: 'es',
+        isPartOf: { '@id': `${SITE.url}/#website` },
+        mainEntity: { '@id': `${SITE.url}/#tefa` },
+        about: { '@id': `${SITE.url}/#tefa` },
+        datePublished: SITE.published,
+        dateModified: SITE.updated,
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '[data-speakable]'],
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Sobre mí', item: pageUrl },
+        ],
+      },
     ],
   },
 ];
@@ -22,11 +50,12 @@ const jsonLd = [
   <section class="py-16 lg:py-20">
     <div class="mx-auto grid max-w-5xl items-start gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
       <div class="aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-sand">
-        <img
-          src="/images/S3.jpeg"
+        <Picture
+          src={jadeImg}
           alt="Sthefany Martinez con su perrita Jade"
-          width="900"
-          height="1600"
+          formats={['avif', 'webp']}
+          widths={[400, 640, 900]}
+          sizes="(min-width: 1024px) 400px, 90vw"
           loading="lazy"
           class="h-full w-full object-cover object-top"
         />
@@ -39,20 +68,11 @@ const jsonLd = [
         <h1 class="text-4xl font-semibold text-primary-700">Hola, soy Sthefany</h1>
 
         <div class="mt-6 space-y-4 text-lg text-muted">
-          <p>
-            Soy psicóloga profesional y acompaño a personas que están pasando por un momento difícil. Creo en
-            una terapia cercana, humana y sin juicios, donde puedas hablar con confianza y a tu
-            propio ritmo.
-          </p>
-          <p>
-            He trabajado en acompañamiento emocional y en atención en crisis, una experiencia que
-            me enseñó a estar presente cuando más se necesita. Hoy ofrezco terapia online en español
-            para que la distancia no sea un obstáculo, sin importar en qué parte del mundo estés.
-          </p>
-          <p>
-            Atiendo a personas en cualquier parte del mundo. Trabajo temas de pareja, ansiedad,
-            autoestima, dependencia emocional, regulación emocional y la experiencia de vivir lejos
-            de casa.
+          <p data-speakable>
+            Soy psicóloga desde 2018, con más de 8 años de experiencia acompañando a personas que
+            están pasando por un momento difícil. En ese tiempo he acompañado a más de 100 personas
+            y he atendido más de 70 situaciones de crisis. Creo en una terapia cercana, humana y sin
+            juicios, donde puedas hablar con confianza y a tu propio ritmo.
           </p>
           <p>
             Y un detalle cercano: comparto mi día a día con Jade, mi perrita. Cuidar de ella me
@@ -60,22 +80,102 @@ const jsonLd = [
           </p>
         </div>
 
-        <div class="mt-8 rounded-2xl border border-line bg-surface p-6">
-          <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">Formación y registro</p>
+        <h2 class="mt-12 text-2xl font-semibold text-primary-700">Mi experiencia</h2>
+        <div class="mt-5 space-y-4 text-lg text-muted">
+          <p>
+            Buena parte de mi experiencia viene de la atención en crisis. Estuve más de dos años en
+            la Línea Salvavidas 24/7 de la Fundación Sergio Urrego, donde empecé atendiendo
+            llamadas y terminé coordinando el equipo, acompañando a personas en momentos de riesgo
+            real. Como coordinadora diseñé los protocolos de atención a contingencias que
+            permitieron aumentar en un 75% el número de acompañamientos de la línea, y fui coautora
+            de su informe anual 2021-2022.
+          </p>
+          <p>
+            Después trabajé dos años en bienestar universitario en la Universidad Sergio Arboleda,
+            atendiendo a estudiantes y coordinando la ruta de atención en salud mental, y antes en
+            acompañamiento psicosocial en la Fundación San Antonio. Todo eso me enseñó a estar
+            presente cuando más se necesita, y es lo que hoy sostiene mi forma de acompañar.
+          </p>
+        </div>
+
+        <h2 class="mt-12 text-2xl font-semibold text-primary-700">¿Qué tipo de terapia hago?</h2>
+        <div class="mt-5 space-y-4 text-lg text-muted">
+          <p data-speakable>
+            Trabajo con terapia cognitivo-conductual, que parte de una idea sencilla: lo que
+            piensas, lo que sientes y lo que haces se alimentan entre sí, así que identificamos el
+            patrón que sostiene el problema y practicamos formas concretas de romperlo. A eso sumo
+            la terapia de aceptación y compromiso, que ayuda a convivir con lo que no se puede
+            cambiar y aun así avanzar hacia lo que te importa. Los dos enfoques tienen respaldo
+            científico y comparten algo que para mí es clave: objetivos claros y un proceso que
+            sabes hacia dónde va desde la primera sesión.
+          </p>
+          <p>
+            Atiendo online en español, en sesiones de {SITE.sessionMinutes} minutos, sin importar en
+            qué parte del mundo estés. No es algo que improvisé: me formé específicamente en
+            telepsicología, incluyendo los aspectos éticos de atender a distancia.
+          </p>
+        </div>
+
+        <h2 class="mt-12 text-2xl font-semibold text-primary-700">¿Con qué te puedo acompañar?</h2>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {
+            NICHES.map((n) => (
+              <li>
+                <a
+                  href={`/${n.slug}/`}
+                  class="block rounded-2xl border border-line bg-surface px-5 py-4 font-medium text-ink transition-colors hover:border-primary hover:text-primary"
+                >
+                  {n.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2 class="mt-12 text-2xl font-semibold text-primary-700">Formación y credenciales</h2>
+        <div class="mt-5 rounded-2xl border border-line bg-surface p-6">
           <ul class="space-y-2 text-ink">
             <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Tarjeta Profesional COLPSIC {SITE.colpsic} (Colegio Colombiano de Psicólogos)</li>
             <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Registrada en RETHUS (Registro Único Nacional del Talento Humano en Salud)</li>
-            <li class="flex items-center gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Fundación Universitaria Konrad Lorenz</li>
-            <li class="flex items-center gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Universidad Santo Tomás</li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Psicóloga, Fundación Universitaria Konrad Lorenz (2018)</li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Especialista en Psicología Jurídica y Forense, Universidad Santo Tomás (2019)</li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-ink">✓</span> Curso de Telepsicología, Fundación Universitaria Konrad Lorenz (2020), con énfasis en los aspectos éticos de la terapia online</li>
           </ul>
+          <p class="mt-4 text-sm text-muted">
+            Puedes verificar mi perfil profesional en
+            <a href={PROFILES.doctoralia} target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4 hover:text-primary-700">Doctoralia</a>
+            y en
+            <a href={PROFILES.linkedin} target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4 hover:text-primary-700">LinkedIn</a>.
+          </p>
         </div>
 
+        <h2 class="mt-12 text-2xl font-semibold text-primary-700">¿Cómo empezamos?</h2>
+        <ol class="mt-5 space-y-4">
+          {
+            HOW_STEPS.map((s, i) => (
+              <li class="flex gap-4">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary-tint font-serif font-semibold text-primary-700">
+                  {i + 1}
+                </span>
+                <div>
+                  <p class="font-semibold text-ink">{s.title}</p>
+                  <p class="mt-1 text-muted">{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
         <a
-          href={SITE.whatsappMsg}
+          href={SITE.whatsappMsg} target="_blank" rel="noopener noreferrer"
           class="mt-8 inline-block rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-accent-hover"
         >
           Agenda tu primera sesión
         </a>
+
+        <p class="mt-8 text-sm text-muted">
+          Última actualización: <time datetime={SITE.updated}>agosto de 2026</time>.
+        </p>
       </div>
     </div>
   </section>
